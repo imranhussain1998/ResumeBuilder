@@ -45,8 +45,8 @@ A modern, AI-powered resume builder with multiple professional templates and int
 
 1. **Clone repository**
 ```bash
-git clone <repository-url>
-cd AI-Resume-Builder-main
+git clone https://github.com/imranhussain1998/ResumeBuilder.git
+cd ResumeBuilder
 ```
 
 2. **Install dependencies**
@@ -62,24 +62,29 @@ npm install
 
 3. **Environment Configuration**
 
-Create `.env` in `server` directory:
-```env
-MONGO_URI=mongodb://localhost:27017/ai-resume-builder
-PORT=5000
-JWT_SECRET=your_jwt_secret_key
+Copy example environment files and update with your values:
 
-IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key
-IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key
-IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your_id
+```bash
+# Server environment
+cp server/.env.example server/.env
 
-OPENAI_API_KEY=your_openai_api_key
-OPENAI_BASE_URL=https://api.openai.com/v1
-OPENAI_MODEL=gpt-3.5-turbo
+# Client environment  
+cp client/.env.example client/.env
 ```
 
-Create `.env` in `client` directory:
+Update `server/.env` with your actual values:
 ```env
-VITE_BASE_URL=http://localhost:5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key
+IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key
+IMAGEKIT_URL_ENDPOINT=your_imagekit_url_endpoint
+OPENAI_API_KEY=your_openai_or_gemini_api_key
+```
+
+Update `client/.env` for production:
+```env
+VITE_BASE_URL=your_backend_deployment_url
 ```
 
 4. **Run Application**
@@ -148,16 +153,23 @@ AI-Resume-Builder-main/
 
 ## Deployment
 
-### Frontend (Vercel/Netlify)
-```bash
-cd client
-npm run build
-# Deploy dist folder
-```
+### Frontend (Vercel)
+1. Connect your GitHub repository to Vercel
+2. Set environment variable:
+   - `VITE_BASE_URL=your_backend_url`
+3. Deploy automatically
 
-### Backend (Railway/Heroku)
-1. Set environment variables in platform dashboard
-2. Connect GitHub repository
+### Backend (Render)
+1. Connect your GitHub repository to Render
+2. Set environment variables in Render dashboard:
+   - `MONGO_URI=your_mongodb_atlas_connection_string`
+   - `JWT_SECRET=your_jwt_secret`
+   - `IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key`
+   - `IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key`
+   - `IMAGEKIT_URL_ENDPOINT=your_imagekit_url_endpoint`
+   - `OPENAI_API_KEY=your_openai_or_gemini_api_key`
+   - `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`
+   - `OPENAI_MODEL=gemini-3-flash-preview`
 3. Deploy automatically
 
 ### Database (MongoDB Atlas)
