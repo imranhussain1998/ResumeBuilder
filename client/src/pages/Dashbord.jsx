@@ -129,7 +129,7 @@ const Dashbord = () => {
           className="text-2xl font-medium mb-6 bg-gradient-to-r from-slate-600 to-slate-700 
           bg-clip-text text-transparent sm:hidden"
         >
-          Welcome, Dishant talwekar
+          Welcome, {user?.email || 'User'}
         </p>
         <div className="flex gap-4">
           <button

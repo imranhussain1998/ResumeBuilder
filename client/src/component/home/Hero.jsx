@@ -94,7 +94,7 @@ const Hero = () => {
                        Land your dream job with  <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">AI-powered </span> resume.
                     </h1>
 
-                    <p className="max-w-md text-center text-base my-7">Create, edit anddownload professional resume with AI-powered assistance</p>
+                    <p className="max-w-md text-center text-base my-7">Create, edit and download professional resume with AI-powered assistance</p>
 
                     {/* CTA Buttons */}
                     <div className="flex items-center gap-4 ">
@@ -108,7 +108,7 @@ const Hero = () => {
                         </button>
                     </div>
 
-                    <p className="py-6 text-slate-600 mt-14">Trusting by leading brands, including</p>
+                    <p className="py-6 text-slate-600 mt-14">Trusted by leading brands, including</p>
 
                     <div className="flex flex-wrap justify-between max-sm:justify-center gap-6 max-w-3xl w-full mx-auto py-4" id="logo-container">
                         {logos.map((logo, index) => <img key={index} src={logo} alt="logo" className="h-6 w-auto max-w-xs" />)}

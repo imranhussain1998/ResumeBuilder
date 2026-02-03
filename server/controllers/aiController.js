@@ -23,13 +23,16 @@ export const enhanceProfessionalSummary = async (req,res) =>{
             content: userContent,
         },
     ],
+    temperature: 0.7,
+    max_tokens: 150
             
         })
         
         const enhancedContent = response.choices[0].message.content;
         return res.status(200).json({enhancedContent})
     } catch (error) {
-         return res.status(400).json({message: error.message})
+        console.error('AI Enhancement Error:', error.response?.data || error.message);
+        return res.status(500).json({message: error.response?.data?.error?.message || error.message})
         
     }
 }
@@ -37,7 +40,7 @@ export const enhanceProfessionalSummary = async (req,res) =>{
 
 
 //controller for enhancing a resume job description
-//post:/api/ai/enchance-job-desc
+//post:/api/ai/enhance-job-desc
 
 export const enhanceJobDescription = async (req,res) =>{
     try {
@@ -57,13 +60,16 @@ export const enhanceJobDescription = async (req,res) =>{
             content: userContent,
         },
     ],
+    temperature: 0.7,
+    max_tokens: 150
             
         })
         
         const enhancedContent = response.choices[0].message.content;
         return res.status(200).json({enhancedContent})
     } catch (error) {
-         return res.status(400).json({message: error.message})
+        console.error('AI Enhancement Error:', error.response?.data || error.message);
+        return res.status(500).json({message: error.response?.data?.error?.message || error.message})
         
     }
 }
